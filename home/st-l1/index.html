@@ -1190,4 +1190,5 @@ $('#bgPlay').onclick=async()=>{ if(bgI>=3) { bgI=0; P.bags=[]; } const i=bgI; $(
 $('#bagPics').onclick=e=>{ const c=e.target.closest('.card'); if(!c||!bgWait) return; const i=bgI; if(c.dataset.k===BAGKEY[i]){ bgWait=false; c.classList.add('ok'); if(!P.bags.includes(i)) P.bags.push(i); save(); $('#bgScore').textContent=P.bags.length; $('#bgMsg').textContent=`✓ Bag ${BAGKEY[i]}`; $('#bgText').hidden=false; $('#bgText').innerHTML=BAGS[i].map(l=>`<b>${l[0]==='i'?'Interviewer':'Student'}:</b> ${l[1]}`).join('<br>'); bgI++; if(bgI<3){ $('#bgN').textContent=bgI+1; $('#bgPlay').innerHTML='▶ Диалог <span id="bgN">'+(bgI+1)+'</span>'; } else { $('#bgPlay').innerHTML='▶ Сначала'; burst(); setTimeout(()=>$$('#bagPics .card').forEach(x=>x.classList.remove('ok')),2000); } } else { flash(c,'wrong'); $('#bgMsg').textContent='Нет. Какие предметы и цвета называют? Послушай ещё раз'; } };
 
 </script>
+<script src="../oxy-report.js?v=1"></script>
 </body></html>

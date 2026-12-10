@@ -1142,4 +1142,5 @@ $('#icChecks').innerHTML=ICAN.map((r,i)=>`<label><input type="checkbox" data-c="
 $('#icChecks').onchange=e=>{ const cb=e.target; if(cb.dataset.c===undefined) return; const i=+cb.dataset.c; if(cb.checked&&!P.ican.includes(i)) P.ican.push(i); if(!cb.checked) P.ican=P.ican.filter(x=>x!==i); save(); $('#icMsg').textContent=P.ican.length>=8?'🏆 Starter пройден. Впереди Unit 1: Our world':''; if(P.ican.length>=8) burst(); };
 
 </script>
+<script src="../oxy-report.js?v=1"></script>
 </body></html>

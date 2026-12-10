@@ -1166,4 +1166,5 @@ $('#spPlay').onclick=async()=>{ if(spI>=SPW.length){ spI=0; P.spell=[]; save(); 
 $('#spOpts').onclick=e=>{ const b=e.target.closest('.btn'); if(!b||!spWait) return; if(b.dataset.w===SPW[spI]){ spWait=false; b.classList.add('right'); if(!P.spell.includes(spI)) P.spell.push(spI); save(); $('#spScore').textContent=P.spell.length; play('iw_'+SPW[spI]); $('#spMsg').textContent='✓ '+SPW[spI].toUpperCase().split('').join('-'); spI++; $('#spPlay').textContent=spI<SPW.length?'▶ Слово '+(spI+1):'▶ Сначала'; if(spI>=SPW.length) burst(); } else { flash(b,'wrong'); $('#spMsg').textContent='Послушай буквы ещё раз'; } };
 
 </script>
+<script src="../oxy-report.js?v=1"></script>
 </body></html>
